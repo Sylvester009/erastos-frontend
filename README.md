@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Elastos Library
 
-## Getting Started
+Elastos is a personal library web app for keeping a collection of books in one
+place. Create an account, browse your books, and add, update, or remove book
+entries.
 
-First, run the development server:
+## Features
+
+- Sign up and log in to your library
+- View your books and their details
+- Add books with bibliographic details, including authors, ISBN, publisher,
+  publication date, page count, cover image URL, and description
+- Update or delete a book
+- Responsive interface built with Next.js and Tailwind CSS
+
+## Tech stack
+
+- [Next.js](https://nextjs.org/) 16 with the App Router
+- [React](https://react.dev/) 19 and [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/) 4
+- A separate HTTP API for authentication and book data
+
+## Getting started
+
+### Requirements
+
+- Node.js and npm
+- The Elastos API running locally or at a reachable URL
+
+### Install and run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### API configuration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The frontend uses `NEXT_PUBLIC_API_URL` as the base URL for authentication and
+book requests. Create a `.env.local` file in the project root to point it at
+your API:
 
-## Learn More
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8080
+```
 
-To learn more about Next.js, take a look at the following resources:
+If this variable is not set, requests use `http://localhost:8080`. The book
+service also accepts `NEXT_PUBLIC_API_BASE_URL` as a fallback. Because the
+frontend makes these requests in the browser, configure the API to allow
+requests from the frontend's origin.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The Erastos backend source code is available in the
+[erastos-backend repository](https://github.com/Sylvester009/erastos-backend).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The API is expected to provide:
 
-## Deploy on Vercel
+- `POST /auth/register` for account creation
+- `POST /auth/login` for login; the response includes a token, username, and
+  user ID
+- Authenticated book endpoints: `GET` and `POST /books`, and `GET`, `PUT`, and
+  `DELETE /books/{id}`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Book requests use a bearer token returned by the login endpoint.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+
+## App routes
+
+| Route | Description |
+| --- | --- |
+| `/` | View your library |
+| `/signup` | Create an account |
+| `/login` | Log in |
+| `/add-book` | Add a book |
+| `/{id}` | View, update, or delete a book |
+| `/{id}/update-book` | Edit a book |
